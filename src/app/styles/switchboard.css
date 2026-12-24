@@ -1,0 +1,224 @@
+/* Switchboard: a split-flap display, a plate with four lines and one cord. */
+.exchange {
+  --cord: #ff6246;
+  --cord-side: #c23c24;
+  --cord-rib: #e2482c;
+  --tile: #0a2023;
+  --tile-top: #133138;
+  --on-tile: #ddf0ed;
+  --plate: #0a2023;
+  --on-plate: #ddf0ed;
+  --cast: #2b8f87;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 clamp(40px, 7vw, 120px);
+  min-height: max(340px, 48svh);
+}
+[data-theme="dark"] .exchange {
+  --tile: #3db4ab;
+  --tile-top: #4cc4bb;
+  --on-tile: #0a2023;
+  --plate: #061416;
+  --on-plate: #5ccbc2;
+  --cast: #05100f;
+}
+.flaps {
+  --big: clamp(84px, min(11.4vw, 21svh), 190px);
+  display: flex;
+  gap: 8px;
+}
+.flap {
+  position: relative;
+  width: var(--big);
+  height: calc(var(--big) * 1.3);
+  perspective: 700px;
+}
+.flap-half {
+  position: absolute;
+  inset-inline: 0;
+  height: calc(50% - 1.5px);
+  overflow: hidden;
+  color: var(--on-tile);
+}
+.flap-half.is-top {
+  top: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--tile-top);
+  transform-origin: bottom;
+}
+.flap-half.is-bottom {
+  bottom: 0;
+  border-radius: 0 0 6px 6px;
+  background: var(--tile);
+  transform-origin: top;
+}
+/* At rest a leaf stands edge-on, so nobody sees it. */
+.flap-half.is-leaf {
+  transform: rotateX(90deg);
+}
+.flap-half svg {
+  position: absolute;
+  left: 11%;
+  width: 78%;
+  height: calc(var(--big) * 1.3);
+  fill: currentColor;
+}
+.flap-half.is-top svg {
+  top: 0;
+}
+.flap-half.is-bottom svg {
+  bottom: 0;
+}
+.means {
+  max-width: calc(var(--big, 160px) * 3);
+  min-height: 2.6em;
+  margin: 20px 0 0;
+  font-size: clamp(20px, 2.1vw, 32px);
+  font-weight: 760;
+  line-height: 1.25;
+}
+
+.jacks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  align-self: start;
+  margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0 0;
+  padding: calc(var(--pad) * 1.4) clamp(12px, 2vw, 32px) 40px;
+  background: var(--plate);
+  color: var(--on-plate);
+  list-style: none;
+}
+.jack {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: clamp(16px, 1.45vw, 22px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.jack:focus-visible {
+  outline-color: var(--on-plate);
+  outline-offset: 8px;
+}
+.socket {
+  width: clamp(76px, 8vw, 124px);
+  aspect-ratio: 1;
+  border: clamp(9px, 0.95vw, 15px) solid var(--on-plate);
+  border-radius: 50%;
+  background: radial-gradient(circle, #000 34%, transparent 36%), var(--plate);
+  transition: transform 260ms var(--spring);
+}
+.jack:hover .socket {
+  transform: scale(1.06);
+}
+
+.outlet {
+  position: absolute;
+  left: clamp(30px, 5vw, 90px);
+  bottom: 30px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--plate) 60%, transparent 62%), var(--cast);
+}
+.cord {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linejoin: round;
+  pointer-events: none;
+  visibility: hidden;
+}
+.cord path {
+  stroke: var(--cord);
+  stroke-width: 20;
+}
+.cord .cord-shade {
+  stroke: var(--cast);
+  stroke-width: 24;
+  transform: translate(8px, 14px);
+}
+.cord .cord-edge {
+  stroke: var(--cord-side);
+  stroke-width: 25;
+}
+.cord .cord-ribs {
+  stroke: var(--cord-rib);
+  stroke-dasharray: 2 7;
+}
+.cord .cord-shine {
+  stroke: #ffa594;
+  stroke-width: 3;
+  transform: translate(-1px, -5px);
+}
+.cord .cord-pulse {
+  stroke: #ffffff;
+  stroke-width: 11;
+  stroke-dasharray: 12 200;
+  opacity: 0;
+}
+.plug {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(66px, 7vw, 108px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffa594 11%, var(--cord-side) 12% 25%, var(--cord) 26% 45%, var(--cord-rib) 46% 54%, var(--cord) 55% 63%, var(--cord-side) 64%);
+  box-shadow: 5px 9px 0 rgb(0 0 0 / 0.42);
+  cursor: grab;
+  touch-action: none;
+  visibility: hidden;
+}
+.plug[data-held] {
+  cursor: grabbing;
+  box-shadow: 14px 26px 0 rgb(0 0 0 / 0.26);
+}
+.exchange[data-live] :is(.cord, .plug) {
+  visibility: visible;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .exchange {
+    grid-template: auto auto 1fr / minmax(0, 1fr);
+    gap: 14px;
+    min-height: 0;
+    padding-bottom: 132px;
+  }
+  .flaps {
+    --big: min(29vw, 150px);
+  }
+  .means {
+    margin-top: 12px;
+  }
+  .jacks {
+    margin: 0 calc(var(--margin) * -1);
+    padding: 18px 8px 24px;
+  }
+  .jack {
+    gap: 12px;
+    font-size: clamp(14px, 3.9vw, 22px);
+  }
+  .socket {
+    width: clamp(52px, 15.5vw, 110px);
+    border-width: clamp(7px, 1.9vw, 13px);
+  }
+  .plug {
+    width: clamp(48px, 14vw, 96px);
+  }
+  .outlet {
+    left: 0;
+    bottom: 10px;
+  }
+}

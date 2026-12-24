@@ -1,0 +1,152 @@
+/* Understudy: an arch with thirty bulbs, a curtain, and the question behind it. */
+.theatre {
+  --frame: clamp(26px, 3.4cqw, 40px);
+  --frame-tone: #2a0412;
+  --set: #ffe2a8;
+  --on-set: #5e0b27;
+  --floor: #f0c48f;
+  --bulb-off: #5b3038;
+  --cloth: linear-gradient(90deg, #45061b, #7c1b3c 26%, #6a1230 44%, #5e0b27 60%, #3a0416 88%, #2e0411);
+  --fringe: #ffe2a8;
+  container-type: size;
+  position: relative;
+  height: calc(100% + var(--foot));
+  min-height: 520px;
+  margin-bottom: calc(var(--foot) * -1);
+}
+[data-theme="dark"] .theatre {
+  --frame-tone: #2a0412;
+  --set: #1c020b;
+  --on-set: #ffe2a8;
+  --floor: #360617;
+  --bulb-off: #7d2d42;
+  --cloth: linear-gradient(90deg, #3a0517, #7a1a3c 26%, #64102f 44%, #520922 60%, #2e0412 88%, #21020d);
+  --fringe: #e8c48e;
+}
+.arch {
+  position: absolute;
+  inset: calc(var(--frame) + 4px) calc(4cqw + var(--frame)) calc(96px + var(--deep)) calc(7cqw + var(--frame));
+  border-radius: 50% 50% 0 0 / 46% 46% 0 0;
+  background: var(--frame-tone);
+  box-shadow: 0 0 0 var(--frame) var(--frame-tone);
+}
+.opening {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--set);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.set {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(transparent 82%, var(--floor) 0);
+  color: var(--on-set);
+}
+.question {
+  width: 52%;
+  margin-top: -4%;
+}
+.curtain {
+  position: absolute;
+  top: -2%;
+  bottom: 3%;
+  left: 0;
+  width: 51%;
+  transform-origin: 50% 0;
+}
+.curtain[data-curtain="right"] {
+  left: 49%;
+  transform: scaleX(-1);
+}
+.fold {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--j) * 12.5%);
+  width: 12.6%;
+  background: var(--cloth);
+  transform: translateX(calc(var(--j) * -83%)) scaleX(0.17);
+  transform-origin: 0 0;
+}
+/* While the cloth moves, every fold is a layer, so nothing has to be painted again. At rest it is drawn sharply. */
+.theatre[data-moving] .fold {
+  will-change: transform;
+}
+/* Gold threads along the hem. */
+.fold::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, var(--fringe) 0 3px, transparent 3px 5px);
+  box-shadow: 0 -5px 0 var(--fringe);
+}
+.bulb {
+  position: absolute;
+  width: calc(var(--frame) * 0.5);
+  aspect-ratio: 1;
+  margin: calc(var(--frame) * -0.25);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffaf0 18%, #ffe2a8 46%, #ffc861);
+  box-shadow: 0 0 calc(var(--frame) * 0.3) rgb(255 206 112 / 0.75);
+}
+.bulb[data-out] {
+  background: var(--bulb-off);
+  box-shadow: none;
+}
+/* The edge of the stage, in front of the curtain. */
+.apron {
+  position: absolute;
+  right: 4cqw;
+  bottom: 0;
+  left: 7cqw;
+  display: flex;
+  align-items: center;
+  gap: 12px 24px;
+  height: calc(100px + var(--deep));
+  padding: 0 22px var(--deep);
+  background: var(--frame-tone);
+  color: #ffe2a8;
+}
+.apron .key {
+  --face: #ffe2a8;
+  --on-face: #5e0b27;
+  --hole: #2a0412;
+  flex: none;
+}
+.apron p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 640;
+  line-height: 1.3;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .theatre {
+    --frame: 24px;
+    height: min(136vw, 680px);
+    min-height: 0;
+    margin-bottom: 0;
+  }
+  .arch {
+    inset: calc(var(--frame) + 2px) var(--frame) 128px;
+  }
+  .apron {
+    right: 0;
+    left: 0;
+    flex-wrap: wrap;
+    align-content: center;
+    height: 132px;
+    padding: 0 16px;
+  }
+  .question {
+    width: 60%;
+  }
+}

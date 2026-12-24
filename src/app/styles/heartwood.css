@@ -1,0 +1,96 @@
+/* Heartwood: a slice of a tree, larger than its room. */
+.log {
+  container-type: size;
+  position: relative;
+  min-height: 460px;
+}
+.slice {
+  --across: min(112cqw, 116cqh);
+  position: absolute;
+  left: calc(46cqw - var(--across) / 2);
+  top: calc(48cqh - var(--across) / 2);
+  width: var(--across);
+  height: var(--across);
+  border-radius: 50%;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.slice canvas,
+.slice svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.slice svg {
+  fill: #14342a;
+}
+.slice:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slice {
+    animation: turn-slice linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes turn-slice {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(24deg);
+  }
+}
+.sign {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  gap: 4px;
+  width: min(340px, 78cqw);
+  margin: 0;
+  padding: 18px 20px 16px;
+  background: #14342a;
+  color: #dce6d3;
+  font-size: 18px;
+  line-height: 1.35;
+}
+[data-theme="dark"] .sign {
+  background: #dce6d3;
+  color: #14342a;
+}
+.sign b {
+  font-size: 34px;
+  font-weight: 880;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.sign span {
+  min-height: 2.7em;
+  font-weight: 640;
+}
+.sign small {
+  font-size: 14px;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .log {
+    height: min(118vw, 640px);
+    min-height: 0;
+  }
+  .slice {
+    --across: min(112cqw, 100cqh);
+    left: calc(50cqw - var(--across) / 2);
+    top: 0;
+  }
+  .sign {
+    padding: 14px 16px 12px;
+    font-size: 16px;
+  }
+  .sign b {
+    font-size: 26px;
+  }
+}

@@ -35,9 +35,15 @@ For changes people can see, please also:
 - use it with the keyboard only
 - add before and after screenshots to the pull request
 
+## Adding a tool
+
+The five steps are in the [README](README.md#how-to-add-a-tool).
+
 ## Rules that keep this project trustworthy
 
-- API keys stay in the visitor's browser. Never log them, store them on a server or put them in a URL.
+- Only true sentences about a tool. If a tool cannot do it today, this site does not say so.
+- Every tool keeps its own colours and its own typeface. The site itself stays black and white.
+- What moves goes to sleep when it is still or out of sight, and everything works with reduced motion.
 - No accounts, no tracking, no ads.
 - Say what the code does in plain words, in the interface and in comments.
 - Add a test when you fix a bug or add logic.

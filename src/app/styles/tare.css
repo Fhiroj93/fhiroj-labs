@@ -1,0 +1,129 @@
+/* Tare: a counter scale for words. The dial counts tokens. */
+.counter {
+  --size: min(86cqw, 92cqh);
+  container-type: size;
+  position: relative;
+  min-height: 440px;
+}
+.chips {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.chips .plain {
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.chip {
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--field);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: transform 260ms var(--spring);
+}
+.chip:hover {
+  transform: translateY(-3px);
+}
+.chip:active {
+  transform: scale(0.95);
+}
+.weighs {
+  position: relative;
+  z-index: 1;
+  max-width: 34em;
+  margin: 14px 0 0;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 640;
+  line-height: 1.35;
+}
+.scale {
+  position: absolute;
+  bottom: calc(var(--foot) * -1);
+  left: calc(50% - var(--size) / 2);
+  width: var(--size);
+}
+.scale-body {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.dial-numbers,
+.dial-count {
+  fill: #3b2015;
+  text-anchor: middle;
+}
+.dial-numbers {
+  font-size: 27px;
+  font-weight: 750;
+}
+.dial-count {
+  font-size: 30px;
+  font-weight: 880;
+  letter-spacing: -0.02em;
+}
+.pan {
+  position: absolute;
+  right: 4%;
+  bottom: calc(100% + var(--size) * 0.045);
+  left: 4%;
+  height: calc(var(--size) * 0.032);
+  border-radius: 3px 3px calc(var(--size) * 0.03) calc(var(--size) * 0.03);
+  background: var(--ink);
+}
+/* The post between the pan and the body. It is long enough for the deepest dip. */
+.pan::after {
+  content: "";
+  position: absolute;
+  top: 60%;
+  left: calc(50% - var(--size) * 0.06);
+  width: calc(var(--size) * 0.12);
+  height: calc(var(--size) * 0.12);
+  background: var(--ink);
+}
+.tiles {
+  position: absolute;
+  inset: auto 3% 100%;
+  height: 0;
+}
+.tile {
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  padding: 0 0.42em;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #3b2015;
+  font-size: clamp(20px, calc(var(--size) * 0.047), 32px);
+  font-weight: 780;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .counter {
+    --size: min(96cqw, 66cqh);
+    height: min(158vw, 680px);
+    min-height: 0;
+  }
+  .chips {
+    gap: 6px;
+  }
+  .chip {
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 16px;
+  }
+  .scale {
+    bottom: 0;
+  }
+}

@@ -1,0 +1,84 @@
+/* Eyeline: a profile in large letters. Weight is attention. */
+.profile {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: min(2.2cqw, 3svh);
+  min-height: min(400px, 52svh);
+  touch-action: pan-y;
+}
+.profile p {
+  position: relative;
+  margin: 0;
+  text-wrap: wrap;
+}
+.profile-name {
+  font-size: min(9cqw, 12.4svh);
+  font-weight: 540;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.profile-headline {
+  font-size: min(5.1cqw, 7svh);
+  font-weight: 540;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+.profile-about {
+  font-size: min(4.1cqw, 5.65svh);
+  font-weight: 540;
+  line-height: 1.25;
+}
+.profile .profile-note {
+  max-width: 44em;
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 620;
+}
+.word {
+  white-space: nowrap;
+}
+.cell {
+  display: inline-block;
+  /* Letters may be wider than their cell. They never push the next one away. */
+  text-align: center;
+  white-space: pre;
+}
+.gaze {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 25cqw;
+  height: 13cqw;
+  border-radius: 50%;
+  background: var(--third);
+  visibility: hidden;
+}
+.profile[data-live] .gaze {
+  visibility: visible;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .profile {
+    gap: 14px;
+    min-height: 0;
+  }
+  .profile-name {
+    font-size: 15cqw;
+  }
+  .profile-headline {
+    font-size: 8.6cqw;
+  }
+  .profile-about {
+    font-size: 7cqw;
+  }
+  .profile .profile-note {
+    font-size: 16px;
+  }
+  .gaze {
+    width: 44cqw;
+    height: 24cqw;
+  }
+}

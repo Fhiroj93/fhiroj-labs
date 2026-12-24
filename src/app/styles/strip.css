@@ -1,0 +1,125 @@
+/* What is printed on a strip: the name, the small print, the colour code, and the number from the finder. */
+.name {
+  position: absolute;
+  left: calc(var(--length) * 0.032);
+  top: calc(var(--length) * 0.024);
+  height: calc(var(--length) * var(--name));
+  width: calc(var(--length) * var(--name) * var(--ratio));
+}
+
+.print {
+  position: absolute;
+  left: calc(var(--length) * 0.032);
+  top: calc(var(--length) * (0.038 + var(--name)));
+  font-size: calc(var(--length) * 0.0205);
+  line-height: 1.32;
+  white-space: nowrap;
+}
+.line,
+.address {
+  display: block;
+}
+.line {
+  font-weight: 680;
+}
+.address {
+  font-size: 0.84em;
+}
+
+.code {
+  position: absolute;
+  left: calc(var(--length) * 0.636);
+  top: calc(var(--length) * 0.012);
+  color: var(--on-second);
+  font-size: calc(var(--length) * 0.0145);
+  font-weight: 680;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.cover a {
+  background: var(--text);
+  color: var(--page);
+}
+.cover a:focus-visible {
+  outline-color: var(--page);
+}
+.cover-name {
+  position: absolute;
+  left: calc(var(--length) * 0.032);
+  top: calc(var(--length) * 0.022);
+  font-size: calc(var(--length) * 0.088);
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.cover-note {
+  position: absolute;
+  left: calc(var(--length) * 0.034);
+  top: calc(var(--length) * 0.118);
+  font-size: calc(var(--length) * 0.0205);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* The finder numbers the strips. */
+.badge {
+  position: absolute;
+  left: -20px;
+  bottom: 14%;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--page);
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--page);
+  font-size: 19px;
+  font-weight: 850;
+  line-height: 34px;
+  text-align: center;
+  pointer-events: none;
+  scale: 0;
+  transition: scale 320ms var(--spring);
+}
+[data-wanted] .badge {
+  scale: 1;
+  transition-delay: 160ms;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .name {
+    left: calc(var(--length) * 0.028);
+    top: calc(var(--length) * 0.013);
+    height: calc(var(--length) * var(--name-tall));
+    width: calc(var(--length) * var(--name-tall) * var(--ratio));
+  }
+  .print,
+  .code {
+    display: none;
+  }
+  .cover-name {
+    left: calc(var(--length) * 0.028);
+    top: calc(var(--length) * 0.018);
+    font-size: calc(var(--length) * 0.066);
+  }
+  .cover-note {
+    left: calc(var(--length) * 0.03);
+    top: calc(var(--length) * 0.102);
+    width: 55%;
+    font-size: max(calc(var(--length) * 0.026), 12px);
+    white-space: normal;
+  }
+  /* Between the strip that lies on top and the first letter of the name. */
+  .badge {
+    left: -17px;
+    bottom: 36%;
+    width: 28px;
+    height: 28px;
+    border-width: 2px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+}

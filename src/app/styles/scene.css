@@ -1,0 +1,194 @@
+/*
+ * One tool, one screen. A scene is a swatch as large as the page: the big field, then two bands with their colour
+ * codes. On tall windows the bands lie at the bottom.
+ */
+.scene {
+  --band: clamp(54px, 5vw, 92px);
+  --pad: clamp(24px, 3.2vw, 64px);
+  /* The edge of the next scene covers the last bit of a field. */
+  --foot: calc(var(--pad) * 0.5 + var(--deep));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--band) calc(var(--band) * 0.62);
+  gap: 5px;
+  min-height: max(100svh, 620px);
+  background: var(--page);
+  color: var(--ink);
+}
+
+.field {
+  position: relative;
+  display: grid;
+  padding: var(--pad) var(--pad) var(--foot);
+  overflow: clip;
+  background: var(--ground, var(--field));
+}
+
+.scene[data-layout="side"] .field {
+  grid-template: "mark play" auto "words play" 1fr / minmax(320px, 0.52fr) 1fr;
+  column-gap: var(--pad);
+}
+.scene[data-layout="flip"] .field {
+  grid-template: "play mark" auto "play words" 1fr / 1fr minmax(320px, 0.52fr);
+  column-gap: var(--pad);
+}
+.scene[data-layout="wide"] .field {
+  grid-template: "play play" 1fr "mark words" auto / 0.62fr 1fr;
+  gap: 28px var(--pad);
+}
+.scene[data-layout="over"] .field {
+  grid-template: "mark words" auto "play play" 1fr / 0.62fr 1fr;
+  gap: 28px var(--pad);
+}
+
+.mark {
+  grid-area: mark;
+  margin: 0;
+  outline: none;
+}
+.mark svg {
+  display: block;
+  width: min(100%, 460px, calc(var(--ratio) * clamp(76px, 8.4vw, 132px)));
+}
+.play {
+  grid-area: play;
+  min-width: 0;
+}
+.play > * {
+  height: 100%;
+}
+.words {
+  position: relative;
+  grid-area: words;
+  align-self: end;
+  max-width: 660px;
+}
+.words p {
+  margin: 0;
+}
+.what {
+  font-size: clamp(20px, min(1.72vw, 2.9svh), 29px);
+  font-weight: 640;
+  line-height: 1.32;
+}
+.more {
+  display: grid;
+  gap: 8px;
+  margin-block: 18px 22px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.more strong {
+  font-weight: 760;
+}
+.more a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.more a:hover {
+  text-decoration-thickness: 3px;
+}
+.doors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+}
+
+.scene[data-layout="wide"] .words,
+.scene[data-layout="over"] .words {
+  justify-self: end;
+  max-width: 760px;
+}
+.scene[data-layout="over"] .words {
+  align-self: start;
+}
+
+/* After the flight of a strip, the words and the drawing arrive on the new page. */
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-arrive] .words,
+  .scene[data-arrive] .play {
+    animation: arrive 620ms var(--land) backwards;
+  }
+  .scene[data-arrive] .words {
+    animation-delay: 90ms;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+.band {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 22px 0 calc(var(--deep) + 14px);
+  border: 0;
+  border-radius: 0;
+  background: var(--second);
+  color: var(--on-second);
+  text-transform: uppercase;
+}
+.band.is-third {
+  background: var(--third);
+  color: var(--on-third);
+}
+.band-code {
+  writing-mode: vertical-rl;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  transition: transform 260ms var(--spring);
+}
+.band-code:empty,
+.band-code[hidden] {
+  display: none;
+}
+.band:hover .band-code {
+  transform: translateY(-10px);
+}
+.band:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -8px;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  /* The next edge covers the lower half of the bands. The codes stand above it. */
+  .scene {
+    grid-template: minmax(0, 1fr) calc(44px + var(--deep)) / 1fr 0.62fr;
+  }
+  .field {
+    grid-column: 1 / -1;
+    padding: 24px var(--margin) 28px;
+  }
+  .scene[data-layout] .field {
+    grid-template: "mark" auto "play" 1fr "words" auto / minmax(0, 1fr);
+    row-gap: 18px;
+  }
+  .scene[data-layout] .words {
+    justify-self: start;
+    align-self: end;
+  }
+  .mark svg {
+    width: min(78%, calc(var(--ratio) * 74px), 420px);
+  }
+  .more {
+    margin-block: 12px 18px;
+    font-size: 16px;
+  }
+  .band {
+    align-items: flex-start;
+    padding: 13px 0 0;
+  }
+  .band-code {
+    writing-mode: horizontal-tb;
+  }
+  .band:hover .band-code {
+    transform: none;
+  }
+}

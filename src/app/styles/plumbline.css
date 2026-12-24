@@ -1,0 +1,182 @@
+/* Plumbline: a wall that is painted blue up to the string and bare plaster behind it. */
+.wall-room {
+  --plaster: #e7e9e4;
+  --on-plaster: #1b3fd6;
+  --dark: #0a1440;
+  --at: 30%;
+  position: relative;
+  min-height: 480px;
+  margin: calc(var(--pad) * -1) calc(var(--pad) * -1) calc(var(--foot) * -1) 0;
+  /* The room is higher than its cell, because it reaches the edges of the field. */
+  height: calc(100% + var(--pad) + var(--foot));
+}
+[data-theme="dark"] .wall-room {
+  --plaster: #0a1440;
+  --on-plaster: #d6deff;
+}
+.page-drawing {
+  position: absolute;
+  left: 41%;
+  top: 47%;
+  width: min(58%, calc((100svh - 230px) * 0.8125));
+  max-height: 80%;
+  translate: -50% -50%;
+  rotate: 3.8deg;
+  color: var(--ink);
+}
+/* The plaster turns with the string. What is drawn on it turns back, so only the edge moves. */
+.plaster {
+  position: absolute;
+  left: var(--at);
+  top: -30%;
+  width: 130%;
+  height: 170%;
+  overflow: hidden;
+  background: var(--plaster);
+  transform-origin: 0 17.647%;
+}
+.plaster-in {
+  position: absolute;
+  left: -23.077%;
+  top: 17.647%;
+  width: 76.923%;
+  height: 58.824%;
+  transform-origin: 30% 0;
+}
+.plaster-in .page-drawing {
+  color: var(--on-plaster);
+}
+.string {
+  position: absolute;
+  left: var(--at);
+  top: 0;
+  height: 74%;
+  width: 0;
+  border-left: 3px solid var(--dark);
+  margin-left: -1.5px;
+  transform-origin: 0 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+[data-theme="dark"] .string {
+  border-color: #d6deff;
+}
+.string:active {
+  cursor: grabbing;
+}
+/* A wide invisible handle, so a thumb finds the string. */
+.string::before {
+  content: "";
+  position: absolute;
+  inset: 0 -40px -150px;
+}
+.bob {
+  position: absolute;
+  top: 100%;
+  left: -41.5px;
+  width: 80px;
+  height: 200px;
+  overflow: visible;
+}
+.lean {
+  position: absolute;
+  right: var(--pad);
+  top: var(--pad);
+  margin: 0;
+  color: var(--dark);
+  font-size: 18px;
+  font-weight: 680;
+  line-height: 1.2;
+  text-align: right;
+}
+[data-theme="dark"] .lean {
+  color: #d6deff;
+}
+.lean b {
+  display: block;
+  font-size: clamp(54px, 6.4vw, 104px);
+  font-weight: 880;
+  font-stretch: 118%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+.fixes {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--foot);
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fixes button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 18px;
+  border: 0;
+  background: var(--dark);
+  color: #e7e9e4;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+[data-theme="dark"] .fixes button {
+  background: #d6deff;
+  color: #0a1440;
+}
+.fixes button::before {
+  content: "";
+  width: 9px;
+  height: 16px;
+  margin: -6px 3px 0;
+  border: solid;
+  border-width: 0 3px 3px 0;
+  rotate: 45deg;
+  opacity: 0.35;
+}
+.fixes button[aria-pressed="true"] {
+  background: #e8ae2e;
+  color: #0a1440;
+}
+.fixes button[aria-pressed="true"]::before {
+  opacity: 1;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .wall-room {
+    overflow: clip;
+    height: min(132vw, 700px);
+    min-height: 0;
+    margin: 0 calc(var(--margin) * -1);
+  }
+  .page-drawing {
+    left: 38%;
+    top: 42%;
+    width: 56%;
+  }
+  .lean {
+    right: var(--margin);
+    top: 14px;
+  }
+  .fixes {
+    right: var(--margin);
+    bottom: 14px;
+  }
+  .fixes button {
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .string {
+    height: 58%;
+  }
+  .bob {
+    left: -31.500px;
+    width: 60px;
+    height: 150px;
+  }
+}

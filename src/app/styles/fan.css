@@ -1,0 +1,154 @@
+/*
+ * The fan. Its element has no size: it is the rivet, and all strips turn round it. Everything printed on a strip is a
+ * part of its length, so the fan is one drawing that grows with the window.
+ */
+.fan {
+  --stage: max(100svh, 540px);
+  --from: 0;
+  --to: 88;
+  /* How much room the raised strip takes, in ordinary strips. */
+  --pull: 5;
+  --drop: calc(var(--stage) * 0.055);
+  /* A raised strip is a little longer, and above it a number from the finder needs a place. */
+  --length: min(calc((var(--stage) - var(--drop) - 26px) / 1.045), 57vw);
+  --strip: calc(var(--length) * 0.235);
+  --round: calc(var(--length) * 0.012);
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--length) * 0.135);
+  bottom: var(--drop);
+  width: 0;
+  height: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  transition: scale 520ms var(--land);
+}
+
+/*
+ * On a tall window the fan opens less, and the thumb of the hand that holds the phone moves it. The rivet is so far
+ * up that the sentence of the finder fits into the corner beside the cover.
+ */
+@media (max-aspect-ratio: 1/1) {
+  .fan {
+    --from: 50;
+    --to: 90;
+    --pull: 7;
+    --drop: 80px;
+    --length: min(calc((100vw - 6px) / 0.7528), calc((var(--stage) - var(--top) - var(--drop)) / 1.045));
+    --strip: calc(var(--length) * 0.205);
+    right: calc(var(--length) * 0.11);
+  }
+}
+
+.fan ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.strip {
+  position: absolute;
+  z-index: calc(12 - var(--i));
+  top: calc(var(--strip) / -2);
+  right: calc(var(--length) * -0.05);
+  width: calc(var(--length) * 1.05);
+  height: var(--strip);
+  transform-origin: var(--length) 50%;
+  transform: rotate(calc((var(--from) + (var(--to) - var(--from)) * var(--i) / 10) * 1deg));
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strip {
+    animation: unfold calc(700ms + var(--i) * 56ms) 120ms var(--spring) backwards;
+  }
+}
+@keyframes unfold {
+  from {
+    transform: rotate(calc((var(--from) + var(--i) * 0.22) * 1deg));
+  }
+}
+
+/* The shadow falls on the strip below, along the long edge. */
+.strip::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--length) * -0.021);
+  left: var(--round);
+  right: 0;
+  height: calc(var(--length) * 0.022);
+  background: linear-gradient(to top, rgb(0 0 0 / 0.36), rgb(0 0 0 / 0.13) 35%, transparent);
+  opacity: 0.8;
+  transition: opacity 200ms;
+}
+.strip[data-up]::before {
+  opacity: 1;
+}
+
+.strip a {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--round);
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(
+    90deg,
+    var(--field) calc(var(--length) * 0.62),
+    var(--page) 0 calc(var(--length) * 0.625),
+    var(--second) 0 calc(var(--length) * 0.83),
+    var(--page) 0 calc(var(--length) * 0.835),
+    var(--third) 0 calc(var(--length) * 0.925),
+    var(--page) 0 calc(var(--length) * 0.93),
+    var(--field) 0
+  );
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.strip a:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: -9px;
+}
+
+/* At night the cut edge of the paper catches a little light. */
+[data-theme="dark"] .strip.paint a::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--length) * 0.62);
+  border: 1.5px solid var(--ink);
+  border-right: 0;
+  border-radius: var(--round) 0 0 var(--round);
+  opacity: 0.55;
+}
+
+/* A screw post with a slot. The slot turns with the strips. */
+.rivet {
+  position: absolute;
+  z-index: 13;
+  left: calc(var(--length) * -0.024);
+  top: calc(var(--length) * -0.024);
+  width: calc(var(--length) * 0.048);
+  height: calc(var(--length) * 0.048);
+  border: calc(var(--length) * 0.0034) solid var(--page);
+  border-radius: 50%;
+  background: linear-gradient(var(--page), var(--page)) center / 58% 9% no-repeat var(--text);
+  pointer-events: none;
+}
+
+/* A chosen strip on its way to becoming the page. See src/lib/fan/flood.ts */
+.flood {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+}
+.flood > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}

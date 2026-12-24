@@ -1,0 +1,71 @@
+/* The first screen: the big words. The fan next to them has a file of its own. */
+.hero {
+  --size: min(6vw, 10.5svh, 118px);
+  position: relative;
+  height: 100svh;
+  min-height: 540px;
+  overflow: clip;
+}
+
+/* The big words, all of them in the same place. */
+.display {
+  position: absolute;
+  left: var(--margin);
+  top: calc(max(8.5svh, 66px) + 4px);
+  display: grid;
+}
+.say {
+  grid-area: 1 / 1;
+  margin: 0 0 0 -0.035em;
+  font-size: var(--size);
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.025em;
+  line-height: 0.99;
+  white-space: nowrap;
+}
+.say[data-says] {
+  visibility: hidden;
+}
+.row {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.02em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.row > span {
+  display: block;
+}
+.say[data-says] .row > span {
+  transform: translateY(112%);
+}
+.say[data-on] {
+  visibility: visible;
+}
+.say[data-on] .row > span {
+  transform: none;
+  transition: transform 300ms var(--land);
+}
+.say[data-on] .row:nth-child(2) > span {
+  transition-delay: 30ms;
+}
+.say[data-on] .row:nth-child(3) > span {
+  transition-delay: 60ms;
+}
+/* Only hidden from the eye. Screen readers still find the headline. */
+.hero[data-up] h1,
+.hero[data-answer] h1 {
+  opacity: 0;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .hero {
+    --size: min(10.6vw, 7.4svh);
+    /* The space above the fan. */
+    --top: calc(56px + var(--size) * 3.05);
+  }
+  .display {
+    top: 58px;
+  }
+}

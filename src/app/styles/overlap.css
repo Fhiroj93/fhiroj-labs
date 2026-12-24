@@ -1,0 +1,111 @@
+/* Overlap: two discs of ink. What they share is printed in the colour that both make together. */
+[data-scene="overlap"] {
+  --ground: #f6e3ea;
+}
+[data-theme="dark"] [data-scene="overlap"] {
+  --ground: #2a0716;
+}
+.discs {
+  --across: min(66cqw, 78cqh);
+  container-type: size;
+  position: relative;
+  min-height: 420px;
+}
+.disc,
+.disc-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--across);
+  height: var(--across);
+}
+.disc {
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.disc[data-held] {
+  cursor: grabbing;
+}
+.disc:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: 5px;
+}
+.is-you {
+  transform: translate(calc(50cqw - var(--across) * 0.6425), calc(46cqh - 50%));
+}
+.is-job {
+  transform: translate(calc(50cqw - var(--across) * 0.3575), calc(46cqh - 50%));
+}
+.disc.is-you {
+  background: #ffd23f;
+}
+.disc.is-job {
+  background: #ff7ab6;
+}
+/* Until the script draws the shared part, the second disc prints it itself. */
+.discs:not([data-live]) .disc.is-job {
+  background: radial-gradient(circle calc(var(--across) / 2) at calc(50% - var(--across) * 0.285) 50%, #ff642d 99.7%, #ff7ab6);
+}
+.disc-word {
+  display: grid;
+  place-items: center;
+  color: #3b0a1e;
+  font-size: calc(var(--across) * 0.066);
+  font-weight: 850;
+  font-stretch: 112%;
+  letter-spacing: -0.015em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.disc-word.is-you {
+  padding-right: calc(var(--across) * 0.715);
+}
+.disc-word.is-job {
+  padding-left: calc(var(--across) * 0.715);
+}
+.lens {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: #ff642d;
+  pointer-events: none;
+}
+.shared {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #3b0a1e;
+  font-size: calc(var(--across) * 0.2);
+  font-weight: 900;
+  font-stretch: 112%;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transform: translate(50cqw, 46cqh) translate(-50%, -50%);
+  pointer-events: none;
+}
+.shared[data-bare] {
+  color: var(--ink);
+}
+.advice {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+  font-size: clamp(19px, 2.2vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .discs {
+    --across: min(66cqw, 78cqh);
+    height: min(96vw, 560px);
+    min-height: 0;
+  }
+}

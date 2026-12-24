@@ -1,0 +1,185 @@
+/* Pegboard: the field is the board. Every nail sits in a hole, on phones as well, because all sizes are counted in holes. */
+[data-scene="pegboard"] {
+  --hole-dark: #8c2a06;
+  --hole-lit: #ff8a5c;
+  --outline: #c23c06;
+  --wall: #7a2604;
+  --cast: #d9480f;
+}
+[data-theme="dark"] [data-scene="pegboard"] {
+  --hole-dark: #060505;
+  --hole-lit: #35312c;
+  --outline: #5a5146;
+  --wall: #8f2c05;
+  --cast: #0e0c0b;
+}
+.board {
+  container-type: inline-size;
+  position: relative;
+  margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0;
+}
+.board-holes,
+.slip {
+  --hole: calc(100cqw / 38);
+}
+.board-holes {
+  position: relative;
+  height: calc(var(--hole) * 13);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background:
+    radial-gradient(circle at 50% 50%, var(--hole-dark) 11.5%, transparent 12.5%) 0 0 / var(--hole) var(--hole),
+    radial-gradient(circle at 50% 54%, var(--hole-lit) 12.5%, transparent 13.5%) 0 0 / var(--hole) var(--hole);
+}
+.hung {
+  --high: calc(var(--h) * var(--hole));
+  --wide: calc(var(--high) * var(--w));
+  position: absolute;
+  left: calc((var(--c) + 0.5) * var(--hole) - var(--wide) * var(--nx));
+  top: calc((var(--r) + 0.5) * var(--hole) - var(--high) * var(--ny));
+  width: var(--wide);
+  height: var(--high);
+}
+.hung svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hung-outline {
+  fill: none;
+  stroke: var(--outline);
+  stroke-width: 24;
+}
+.plate {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform-origin: calc(var(--nx) * 100%) calc(var(--ny) * 100%);
+  touch-action: manipulation;
+}
+/* A plate is drawn once and then only turned. Without a layer of its own it would be painted again in every frame. */
+.board[data-live] .plate {
+  will-change: rotate;
+}
+.plate svg {
+  transition: transform 340ms var(--spring);
+  transform-origin: inherit;
+}
+.plate[aria-pressed="true"] svg {
+  transform: scale(1.07);
+}
+.plate-cast {
+  fill: var(--cast);
+}
+.plate-wall {
+  fill: var(--wall);
+}
+.plate-face {
+  fill: var(--ink);
+}
+.plate[aria-pressed="true"] .plate-face {
+  fill: var(--third);
+}
+.plate[aria-pressed="true"] .plate-wall {
+  fill: #a9aba3;
+}
+.plate:focus-visible {
+  outline: 4px solid var(--third);
+  outline-offset: 6px;
+}
+.nail {
+  left: calc(var(--nx) * 100%);
+  top: calc(var(--ny) * 100%);
+}
+.nail,
+.slip::before,
+.slip::after {
+  position: absolute;
+  width: calc(var(--hole) * 0.42);
+  height: calc(var(--hole) * 0.42);
+  margin: calc(var(--hole) * -0.21);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 34%, #ffffff 26%, #a9aba3 64%, #6f716a);
+  box-shadow: 0 calc(var(--hole) * 0.09) 0 rgb(0 0 0 / 0.35);
+  pointer-events: none;
+}
+/* A card on two nails: what you paste, and what the board says about it. */
+.slip {
+  position: absolute;
+  left: calc(var(--hole) * 28);
+  top: var(--hole);
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  width: calc(var(--hole) * 9);
+  min-height: calc(var(--hole) * 11);
+  padding: calc(var(--hole) * 1.5) 22px 20px;
+  background: var(--third);
+  box-shadow: 7px 12px 0 var(--cast);
+  color: #1c1a17;
+}
+.slip::before,
+.slip::after {
+  content: "";
+  top: calc(var(--hole) * 0.5);
+  left: calc(var(--hole) * 0.5);
+}
+.slip::after {
+  left: calc(100% - var(--hole) * 0.5);
+}
+.slip label {
+  font-size: 17px;
+  font-weight: 650;
+}
+.slip p {
+  margin: 0;
+  font-size: clamp(18px, 1.6vw, 28px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.slip input {
+  width: 100%;
+  height: 52px;
+  padding: 0 12px;
+  border: 2px solid #1c1a17;
+  border-radius: 0;
+  background: #ffffff;
+  color: #1c1a17;
+  font: 600 17px/1 var(--font-sans), Arial, sans-serif;
+  text-overflow: ellipsis;
+}
+.slip input:focus-visible {
+  outline-color: #1c1a17;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .board {
+    height: auto;
+    margin: 0 calc(var(--margin) * -1);
+  }
+  .board-holes,
+  .slip {
+    --hole: calc(100cqw / 12);
+  }
+  .board-holes {
+    height: calc(var(--hole) * 12);
+  }
+  .hung {
+    --high: calc(var(--th) * var(--hole));
+    left: calc((var(--tc) + 0.5) * var(--hole) - var(--wide) * var(--nx));
+    top: calc((var(--tr) + 0.5) * var(--hole) - var(--high) * var(--ny));
+  }
+  .slip {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: auto;
+    min-height: 0;
+    margin: 0 var(--margin) 14px;
+    padding: 34px 18px 16px;
+  }
+}

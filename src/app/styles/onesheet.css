@@ -1,0 +1,100 @@
+/* Onesheet: a hinge in the middle, the bed with the type below it, the sheet above it. */
+.press {
+  --paper: #ffffff;
+  --paper-back: #ece6fb;
+  --bed: #1a0d29;
+  display: grid;
+  align-content: start;
+  gap: 22px;
+}
+[data-theme="dark"] .press {
+  --paper: #2b1842;
+  --paper-back: #3a2358;
+  --bed: #12071d;
+}
+.press-work {
+  container-type: size;
+  position: relative;
+  /* What the words below leave free. A container that only has a min-height measures 0 for its letters. */
+  height: max(260px, 100svh - 8.2vw - 380px);
+  perspective: 1500px;
+}
+.bed,
+.paper {
+  position: absolute;
+  inset: 50% 0 0;
+}
+.bed {
+  overflow: hidden;
+  background: var(--bed);
+}
+.paper {
+  inset: 0 0 50%;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+}
+.paper-side {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+  backface-visibility: hidden;
+}
+.paper-side.is-back {
+  background: var(--paper-back);
+  transform: rotateX(180deg);
+}
+.big-name {
+  position: absolute;
+  left: 2.6cqw;
+  bottom: 0;
+  padding-bottom: 1.5cqh;
+  color: #ff5233;
+  font-family: var(--font-rozha), Georgia, serif;
+  font-size: min(calc(94.8cqw / var(--em, 4.7)), 42cqh);
+  line-height: 1.08;
+  white-space: pre;
+}
+/* The type is the print in a mirror, and the hinge is the mirror. */
+.big-name.is-type {
+  top: 0;
+  bottom: auto;
+  transform: scaleY(-1);
+}
+.press-form {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 420px) auto;
+  align-items: center;
+  justify-content: start;
+  gap: 10px 18px;
+}
+.press-form label {
+  font-size: 20px;
+  font-weight: 720;
+}
+.press-form input {
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 4px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 680 24px/1 var(--font-sans), Arial, sans-serif;
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .press-work {
+    height: min(82vw, 480px);
+    margin: 0 calc(var(--margin) * -1);
+  }
+  .press-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-content: stretch;
+    gap: 2px 14px;
+  }
+  .press-form label {
+    grid-column: 1 / -1;
+    font-size: 17px;
+  }
+}

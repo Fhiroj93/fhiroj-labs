@@ -1,0 +1,152 @@
+/* "I am a student and I want to ...", and the answer. */
+.finder {
+  position: absolute;
+  left: var(--margin);
+  bottom: calc(var(--deep) + var(--margin) * 0.7);
+  width: min(31vw, 520px);
+  font-size: clamp(20px, min(2.1vw, 3.5svh), 36px);
+  line-height: 1.42;
+}
+.finder p {
+  margin: 0 0 0.8em;
+}
+.pick {
+  position: relative;
+  display: inline-block;
+  font-weight: 780;
+  line-height: 1.2;
+  border-bottom: 0.1em solid;
+}
+.pick > span::after {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin: 0 0.12em 0.22em 0.34em;
+  border: solid;
+  border-width: 0 0.11em 0.11em 0;
+  transform: rotate(45deg);
+  transition: transform 260ms var(--spring);
+}
+.pick:hover > span::after {
+  transform: translateY(0.16em) rotate(45deg);
+}
+.pick select {
+  position: absolute;
+  inset: -9px 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px;
+}
+.pick select option {
+  color: #0b0b0c;
+  background: #fff;
+}
+.pick:focus-within {
+  outline: 3px solid var(--text);
+  outline-offset: 5px;
+}
+
+/* The answer takes the place of the headline, as a numbered list in large type. */
+.answer {
+  position: absolute;
+  left: var(--margin);
+  top: calc(max(8.5svh, 66px) + 4px);
+}
+.answer ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero[data-up] .answer {
+  opacity: 0;
+}
+.answer a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.4em;
+  align-items: center;
+  padding-block: 0.12em;
+  font-size: calc(var(--size) * 0.6);
+  line-height: 1.02;
+}
+.place {
+  grid-row: span 2;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--page);
+  font-size: 0.72em;
+  font-weight: 850;
+  line-height: 1.5em;
+  text-align: center;
+}
+.tool {
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+}
+.why {
+  font-size: max(15px, 0.38em);
+  font-weight: 560;
+  line-height: 1.3;
+}
+.answer a:hover .tool {
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.12em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .answer li {
+    animation: drop-in 420ms calc(var(--i) * 60ms) var(--spring) backwards;
+  }
+}
+@keyframes drop-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .finder {
+    bottom: calc(var(--deep) + 14px);
+    width: min(48vw, 420px);
+    font-size: clamp(16.5px, 4.9vw, 30px);
+    line-height: 1.44;
+  }
+  .finder .part {
+    display: block;
+    width: fit-content;
+  }
+  .finder .key {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .finder .key > span {
+    min-height: 48px;
+    padding: 10px 44px 10px 16px;
+    background-position: 8px 0;
+    white-space: nowrap;
+  }
+  .answer {
+    top: 54px;
+  }
+  .answer a {
+    column-gap: 10px;
+    min-height: 44px;
+    padding-block: 0;
+    font-size: calc(var(--size) * 0.56);
+  }
+  .answer li a {
+    grid-template-columns: auto auto 1fr;
+  }
+  .place {
+    grid-row: auto;
+  }
+  .why {
+    font-size: 13.5px;
+    line-height: 1.15;
+  }
+}
